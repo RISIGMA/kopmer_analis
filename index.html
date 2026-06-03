@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Merapi - Sistem Klasifikasi Mutu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'midnight-ink': '#000000',
+                        'canvas-white': '#ffffff',
+                        'charcoal-border': '#171717',
+                        'shadow-base': '#0a0a0d',
+                        'pale-ash': '#f5f5f5',
+                        'accent-green': '#a3e635',
+                        'card-saffron': '#fef3c8',
+                        'card-lavender': '#fae9ff',
+                        'card-mint': '#d2fae5',
+                        'card-pink': '#f5d1fe',
+                        'highlight-yellow': '#fbbf25',
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'caption': ['12px', { lineHeight: '1.67' }],
+                        'body-sm': ['14px', { lineHeight: '1.57' }],
+                        'body': ['16px', { lineHeight: '1.5' }],
+                        'subheading': ['18px', { lineHeight: '1.44', letterSpacing: '-0.108px' }],
+                        'heading-sm': ['20px', { lineHeight: '1.42', letterSpacing: '-0.18px' }],
+                        'heading': ['24px', { lineHeight: '1.4', letterSpacing: '-0.24px' }],
+                        'heading-lg': ['32px', { lineHeight: '1.38', letterSpacing: '-0.544px' }],
+                        'display-sm': ['36px', { lineHeight: '1.33', letterSpacing: '-0.612px' }],
+                        'display': ['48px', { lineHeight: '1.16', letterSpacing: '-0.96px' }],
+                        'display-lg': ['64px', { lineHeight: '1.14', letterSpacing: '-1.344px' }]
+                    },
+                    boxShadow: {
+                        'subtle': '2px 2px 0px 0px rgba(10, 10, 13, 1)',
+                        'subtle-2': '4px 4px 0px 0px rgba(10, 10, 13, 1)',
+                        'subtle-3': '1px 1px 0px 0px rgba(10, 10, 13, 1)',
+                    },
+                    backgroundImage: {
+                        'sky-breeze': 'linear-gradient(135deg, rgb(137, 229, 240), rgb(182, 239, 246) 27%, rgb(204, 243, 250) 35%, rgb(197, 243, 248) 55%)',
+                        'lime-spritz': 'linear-gradient(135deg, rgb(219, 244, 181), rgb(198, 238, 137))',
+                        'honey-dew': 'linear-gradient(135deg, rgb(253, 229, 177), rgb(252, 214, 131))',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #ffffff; color: #000000; font-family: 'Inter', sans-serif; }
+        
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2' stroke-opacity='0.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M25 45c-8 3-14 11-14 20 0 13 10 23 23 23 9 0 17-6 20-14 2-5 3-9 3-14 0-13-10-23-23-23-5 0-9 1-14 3zm-5 15c4 8 14 10 18 18'/%3E%3Cpath d='M85 15h12v10a12 12 0 0 1-12 12H73a12 12 0 0 1-12-12V15h24zm0 5h5a4 4 0 0 1 4 4 4 4 0 0 1-4 4h-5'/%3E%3Cpath d='M58 35h36'/%3E%3Cpath d='M75 5v5M85 5v5'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .select-input {
+            background-color: #ffffff;
+            color: #000000;
+            border: 1px solid #737373;
+            border-radius: 4px;
+            padding: 12px 16px;
+            appearance: none;
+            outline: none;
+            width: 100%;
+            transition: all 0.2s;
+        }
+        .select-input:focus {
+            border-color: #000000;
+            box-shadow: 2px 2px 0px 0px rgba(10, 10, 13, 1);
+            transform: translateY(-2px);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f5f5f5; }
+        ::-webkit-scrollbar-thumb { background: #171717; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #000000; }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent-green selection:text-midnight-ink">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-50 bg-canvas-white border-b border-charcoal-border transition-all duration-300 shadow-sm" id="navbar">
+        <div class="max-w-[1200px] mx-auto px-6">
+            <div class="flex justify-between items-center h-[72px]">
+                <div class="flex-shrink-0 flex items-center cursor-pointer hover:scale-105 transition-transform" onclick="window.scrollTo(0,0)">
+                    <span class="font-extrabold text-heading-sm text-midnight-ink tracking-tight">KopiMerapi<span class="text-accent-green">.</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#klasifikasi" class="text-body font-semibold text-midnight-ink hover:text-accent-green hover:underline decoration-2 underline-offset-4 transition-all">Klasifikasi</a>
+                    <a href="#petunjuk" class="text-body font-semibold text-midnight-ink hover:text-accent-green hover:underline decoration-2 underline-offset-4 transition-all">Petunjuk</a>
+                    <a href="#pengembang" class="text-body font-semibold text-midnight-ink hover:text-accent-green hover:underline decoration-2 underline-offset-4 transition-all">Tim Kami</a>
+                </div>
+                <div class="hidden md:flex">
+                    <a href="#klasifikasi" class="bg-accent-green text-midnight-ink font-bold text-body-sm px-6 py-2.5 rounded-[4px] border border-charcoal-border shadow-subtle hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-none transition-all active:shadow-none">
+                        Mulai Analisis
+                    </a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-midnight-ink focus:outline-none">
+                        <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-canvas-white border-t border-charcoal-border absolute w-full shadow-subtle-2">
+            <div class="px-6 py-6 space-y-4">
+                <a href="#klasifikasi" class="block text-body font-bold text-midnight-ink border-b border-charcoal-border pb-2">Klasifikasi</a>
+                <a href="#petunjuk" class="block text-body font-bold text-midnight-ink border-b border-charcoal-border pb-2">Petunjuk</a>
+                <a href="#pengembang" class="block text-body font-bold text-midnight-ink">Tim Kami</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION BERANDA -->
+    <section id="beranda" class="bg-sky-breeze hero-pattern border-b border-charcoal-border pt-24 pb-12 md:pt-[140px] md:pb-[100px] px-6 text-center relative overflow-hidden min-h-[100dvh] flex flex-col justify-center items-center">
+        <!-- Playful Floating Elements -->
+        <svg class="absolute top-[20%] left-[10%] w-12 h-12 text-canvas-white opacity-80 transform -rotate-12 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM12 11a2 2 0 100-4 2 2 0 000 4z"/></svg>
+        <svg class="absolute bottom-[20%] right-[10%] w-16 h-16 text-canvas-white opacity-80 transform rotate-12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>
+        
+        <div class="max-w-4xl mx-auto relative z-10 w-full">
+            <div class="inline-block bg-canvas-white text-midnight-ink font-extrabold px-[16px] py-[6px] rounded-[100px] border-2 border-charcoal-border shadow-subtle mb-6 md:mb-8 text-caption uppercase tracking-wider transform -rotate-1">
+                AI Powered Classification ☕
+            </div>
+            <h1 class="text-display-sm md:text-display-lg font-extrabold text-midnight-ink leading-[1.1] mb-4 md:mb-6 tracking-tight">
+                Uji Mutu Biji Kopi<br>Jadi Lebih Nyaman.
+            </h1>
+            <p class="text-body md:text-subheading font-medium text-midnight-ink/80 mb-8 md:mb-10 max-w-2xl mx-auto">
+                Tentukan grade kualitas biji kopi Merapi dengan cepat menggunakan pendekatan probabilistik algoritma <strong class="text-midnight-ink bg-canvas-white px-2 py-0.5 rounded border border-charcoal-border shadow-subtle-3">Naïve Bayes</strong> yang cerdas.
+            </p>
+            <div class="flex justify-center gap-4 w-full">
+                <a href="#klasifikasi" class="bg-accent-green text-midnight-ink font-bold text-body-sm md:text-body px-8 py-4 rounded-[4px] border-2 border-charcoal-border shadow-subtle hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-none transition-all w-full md:w-auto">
+                    Coba Klasifikasi Sekarang
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION KLASIFIKASI -->
+    <section id="klasifikasi" class="py-12 md:py-[100px] px-6 border-b border-charcoal-border bg-canvas-white relative min-h-[100dvh] flex flex-col justify-center">
+        <div class="max-w-[1200px] mx-auto w-full">
+            <div class="mb-8 md:mb-16 text-center">
+                <h2 class="text-display-sm md:text-display font-extrabold text-midnight-ink mb-2 md:mb-4 tracking-tight">Mulai Klasifikasi</h2>
+                <p class="text-body-sm md:text-body font-medium text-charcoal-border">Masukkan data observasi fisik dari sampel biji kopi Anda di bawah ini.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-canvas-white border-2 border-charcoal-border rounded-[8px] p-6 md:p-12 shadow-subtle-2 relative">
+                <!-- Decorative element -->
+                <div class="absolute -top-4 -right-4 w-12 h-12 bg-card-pink border-2 border-charcoal-border rounded-full shadow-subtle-3 z-10 flex items-center justify-center text-xl">☕</div>
+
+                <form id="classification-form" class="space-y-6 md:space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                        
+                        <div class="space-y-2">
+                            <label class="block text-body-sm font-bold text-midnight-ink" for="warna">Warna Biji</label>
+                            <div class="relative">
+                                <select id="warna" class="select-input font-medium cursor-pointer text-midnight-ink">
+                                    <option value="" disabled selected>Pilih kondisi warna...</option>
+                                    <option value="Cerah Merata">Cerah Merata</option>
+                                    <option value="Kurang Cerah/Kusam">Kurang Cerah/Kusam</option>
+                                    <option value="Hitam/Putih Pucat">Hitam/Putih Pucat</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-midnight-ink">
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-body-sm font-bold text-midnight-ink" for="ukuran">Keseragaman Ukuran</label>
+                            <div class="relative">
+                                <select id="ukuran" class="select-input font-medium cursor-pointer text-midnight-ink">
+                                    <option value="" disabled selected>Pilih keseragaman...</option>
+                                    <option value="Seragam">Seragam</option>
+                                    <option value="Cukup Seragam">Cukup Seragam</option>
+                                    <option value="Tidak Seragam">Tidak Seragam</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-midnight-ink">
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-body-sm font-bold text-midnight-ink" for="aroma">Aroma</label>
+                            <div class="relative">
+                                <select id="aroma" class="select-input font-medium cursor-pointer text-midnight-ink">
+                                    <option value="" disabled selected>Pilih intensitas aroma...</option>
+                                    <option value="Harum Kuat">Harum Kuat</option>
+                                    <option value="Harum Sedang">Harum Sedang</option>
+                                    <option value="Tidak Harum/Bau Apak/Tanah">Tidak Harum/Bau Apak/Tanah</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-midnight-ink">
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-body-sm font-bold text-midnight-ink" for="fisik">Keutuhan Fisik</label>
+                            <div class="relative">
+                                <select id="fisik" class="select-input font-medium cursor-pointer text-midnight-ink">
+                                    <option value="" disabled selected>Pilih kondisi fisik...</option>
+                                    <option value="Mulus">Mulus</option>
+                                    <option value="Utuh">Utuh</option>
+                                    <option value="Pecah/Berlubang/Berkerut">Pecah/Berlubang/Berkerut</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-midnight-ink">
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div id="error-message" class="hidden bg-card-pink border-2 border-charcoal-border rounded-[4px] p-4 text-midnight-ink font-bold text-body-sm text-center shadow-subtle-3">
+                        ⚠️ Lengkapi keempat kriteria sebelum memulai.
+                    </div>
+
+                    <div class="pt-6 text-center">
+                        <button type="button" id="btn-analisis" class="bg-accent-green text-midnight-ink font-bold text-heading-sm px-10 py-4 rounded-[4px] border-2 border-charcoal-border shadow-subtle hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-none transition-all w-full md:w-auto">
+                            Analisis Mutu Biji
+                        </button>
+                    </div>
+                </form>
+
+                <div id="result-box" class="hidden mt-16 pt-12 border-t-2 border-dashed border-charcoal-border">
+                    <h4 class="text-heading font-extrabold text-midnight-ink mb-8 text-center">Hasil Probabilitas</h4>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                        <div class="bg-canvas-white border-2 border-charcoal-border rounded-[8px] p-6 shadow-subtle text-center transition-all" id="res-g1">
+                            <div class="inline-block bg-pale-ash text-charcoal-border font-extrabold px-[14px] py-[6px] rounded-[100px] border border-charcoal-border text-caption mb-4 tracking-wide uppercase" id="badge-g1">GRADE 1</div>
+                            <div class="text-heading-lg font-black text-midnight-ink" id="prob-g1">0.0000</div>
+                        </div>
+                        <div class="bg-canvas-white border-2 border-charcoal-border rounded-[8px] p-6 shadow-subtle text-center transition-all" id="res-g2">
+                            <div class="inline-block bg-pale-ash text-charcoal-border font-extrabold px-[14px] py-[6px] rounded-[100px] border border-charcoal-border text-caption mb-4 tracking-wide uppercase" id="badge-g2">GRADE 2</div>
+                            <div class="text-heading-lg font-black text-midnight-ink" id="prob-g2">0.0000</div>
+                        </div>
+                        <div class="bg-canvas-white border-2 border-charcoal-border rounded-[8px] p-6 shadow-subtle text-center transition-all" id="res-g3">
+                            <div class="inline-block bg-pale-ash text-charcoal-border font-extrabold px-[14px] py-[6px] rounded-[100px] border border-charcoal-border text-caption mb-4 tracking-wide uppercase" id="badge-g3">GRADE 3</div>
+                            <div class="text-heading-lg font-black text-midnight-ink" id="prob-g3">0.0000</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-highlight-yellow border-2 border-charcoal-border rounded-[8px] p-6 md:p-8 text-center shadow-subtle transform rotate-1">
+                        <div class="text-body font-bold text-midnight-ink mb-2">Kesimpulan Akhir</div>
+                        <div id="final-conclusion" class="text-heading-lg md:text-display font-black text-midnight-ink tracking-tight">
+                            Kategori Grade ?
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION PETUNJUK -->
+    <section id="petunjuk" class="py-12 md:py-[100px] px-6 border-b border-charcoal-border bg-honey-dew min-h-[100dvh] flex flex-col justify-center">
+        <div class="max-w-[1200px] mx-auto w-full">
+            <div class="mb-10 md:mb-16 text-center">
+                <h2 class="text-display-sm md:text-display font-extrabold text-midnight-ink mb-2 md:mb-4 tracking-tight">Cara Penggunaan</h2>
+                <p class="text-body-sm md:text-body font-medium text-midnight-ink/70">Ikuti langkah mudah berikut ini.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-card-saffron border-2 border-charcoal-border rounded-[8px] p-8 shadow-subtle relative hover:-translate-y-1 hover:shadow-subtle-2 transition-transform">
+                    <div class="absolute -top-5 -left-5 w-12 h-12 bg-canvas-white border-2 border-charcoal-border rounded-[100px] flex items-center justify-center font-extrabold text-heading shadow-subtle text-midnight-ink">1</div>
+                    <h4 class="text-heading-sm font-bold text-midnight-ink mb-3 mt-2">Amati Sampel</h4>
+                    <p class="text-body font-medium text-midnight-ink/80 leading-relaxed">Ambil sampel biji kopi Merapi yang akan diuji secara acak dan representatif dari tumpukan.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-card-mint border-2 border-charcoal-border rounded-[8px] p-8 shadow-subtle relative hover:-translate-y-1 hover:shadow-subtle-2 transition-transform">
+                    <div class="absolute -top-5 -left-5 w-12 h-12 bg-canvas-white border-2 border-charcoal-border rounded-[100px] flex items-center justify-center font-extrabold text-heading shadow-subtle text-midnight-ink">2</div>
+                    <h4 class="text-heading-sm font-bold text-midnight-ink mb-3 mt-2">Identifikasi Kriteria</h4>
+                    <p class="text-body font-medium text-midnight-ink/80 leading-relaxed">Tentukan parameter Warna Biji, Keseragaman Ukuran, Aroma, dan Keutuhan Fisik.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-card-lavender border-2 border-charcoal-border rounded-[8px] p-8 shadow-subtle relative hover:-translate-y-1 hover:shadow-subtle-2 transition-transform">
+                    <div class="absolute -top-5 -left-5 w-12 h-12 bg-canvas-white border-2 border-charcoal-border rounded-[100px] flex items-center justify-center font-extrabold text-heading shadow-subtle text-midnight-ink">3</div>
+                    <h4 class="text-heading-sm font-bold text-midnight-ink mb-3 mt-2">Input & Analisis</h4>
+                    <p class="text-body font-medium text-midnight-ink/80 leading-relaxed">Pilih opsi pada formulir dropdown, lalu klik tombol analisis untuk hasil grade seketika.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION PENGEMBANG -->
+    <section id="pengembang" class="py-12 md:py-[120px] px-6 bg-canvas-white min-h-[100dvh] flex flex-col justify-center">
+        <div class="max-w-[1200px] mx-auto w-full">
+            <div class="mb-10 md:mb-16 text-center">
+                <h2 class="text-display-sm md:text-display font-extrabold text-midnight-ink mb-2 md:mb-4 tracking-tight">Tim Peneliti</h2>
+                <p class="text-body-sm md:text-body font-medium text-charcoal-border">Universitas Janabadra - Prodi Informatika</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto flex flex-col gap-6">
+                <!-- Dosen -->
+                <div class="bg-canvas-white border-2 border-charcoal-border rounded-[8px] p-6 shadow-subtle flex items-center justify-between hover:shadow-subtle-2 transition-all">
+                    <div>
+                        <h4 class="text-heading-sm font-bold text-midnight-ink mb-1">Yumarlin MZ, S.Kom., M.Pd., M.Kom.</h4>
+                        <p class="text-body-sm font-semibold text-charcoal-border">Dosen Pembimbing</p>
+                    </div>
+                    <div class="bg-card-pink text-midnight-ink font-extrabold px-4 py-1.5 rounded-[100px] border-2 border-charcoal-border text-caption shadow-subtle-3 hidden md:block">DOSEN</div>
+                </div>
+                <!-- Mahasiswa 1 -->
+                <div class="bg-canvas-white border-2 border-charcoal-border rounded-[8px] p-6 shadow-subtle flex items-center justify-between hover:shadow-subtle-2 transition-all">
+                    <div>
+                        <h4 class="text-heading-sm font-bold text-midnight-ink mb-1">Salim Hidayat</h4>
+                        <p class="text-body-sm font-semibold text-charcoal-border">24330030</p>
+                    </div>
+                    <div class="bg-sky-breeze text-midnight-ink font-extrabold px-4 py-1.5 rounded-[100px] border-2 border-charcoal-border text-caption shadow-subtle-3 hidden md:block">MAHASISWA</div>
+                </div>
+                <!-- Mahasiswa 2 -->
+                <div class="bg-canvas-white border-2 border-charcoal-border rounded-[8px] p-6 shadow-subtle flex items-center justify-between hover:shadow-subtle-2 transition-all">
+                    <div>
+                        <h4 class="text-heading-sm font-bold text-midnight-ink mb-1">Faris Imam Wicaksono</h4>
+                        <p class="text-body-sm font-semibold text-charcoal-border">24330031</p>
+                    </div>
+                    <div class="bg-sky-breeze text-midnight-ink font-extrabold px-4 py-1.5 rounded-[100px] border-2 border-charcoal-border text-caption shadow-subtle-3 hidden md:block">MAHASISWA</div>
+                </div>
+                <!-- Mahasiswa 3 -->
+                <div class="bg-canvas-white border-2 border-charcoal-border rounded-[8px] p-6 shadow-subtle flex items-center justify-between hover:shadow-subtle-2 transition-all">
+                    <div>
+                        <h4 class="text-heading-sm font-bold text-midnight-ink mb-1">Jalu Erlangga</h4>
+                        <p class="text-body-sm font-semibold text-charcoal-border">24330038</p>
+                    </div>
+                    <div class="bg-sky-breeze text-midnight-ink font-extrabold px-4 py-1.5 rounded-[100px] border-2 border-charcoal-border text-caption shadow-subtle-3 hidden md:block">MAHASISWA</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-pale-ash border-t border-charcoal-border py-[60px] px-6">
+        <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+            <span class="font-extrabold text-heading-sm text-midnight-ink tracking-tight">KopiMerapi<span class="text-accent-green">.</span></span>
+            <p class="text-body-sm font-medium text-charcoal-border">&copy; 2024 Sistem Klasifikasi Mutu Biji Kopi. Universitas Janabadra.</p>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // --- Model Naïve Bayes ---
+        const priorProb = [20/60, 20/60, 20/60];
+        const probWarna = {
+            "Cerah Merata": [21/23, 1/23, 1/23],
+            "Kurang Cerah/Kusam": [1/23, 21/23, 1/23],
+            "Hitam/Putih Pucat": [1/23, 1/23, 21/23]
+        };
+        const probUkuran = {
+            "Seragam": [21/23, 11/23, 1/23],
+            "Cukup Seragam": [1/23, 11/23, 1/23],
+            "Tidak Seragam": [1/23, 1/23, 21/23]
+        };
+        const probAroma = {
+            "Harum Kuat": [11/23, 12/23, 1/23],
+            "Harum Sedang": [11/23, 10/23, 1/23],
+            "Tidak Harum/Bau Apak/Tanah": [1/23, 1/23, 21/23]
+        };
+        const probFisik = {
+            "Mulus": [11/23, 11/23, 1/23],
+            "Utuh": [11/23, 11/23, 1/23],
+            "Pecah/Berlubang/Berkerut": [1/23, 1/23, 21/23]
+        };
+
+        const btnAnalisis = document.getElementById('btn-analisis');
+        const resultBox = document.getElementById('result-box');
+        const errorMsg = document.getElementById('error-message');
+
+        btnAnalisis.addEventListener('click', () => {
+            const valWarna = document.getElementById('warna').value;
+            const valUkuran = document.getElementById('ukuran').value;
+            const valAroma = document.getElementById('aroma').value;
+            const valFisik = document.getElementById('fisik').value;
+
+            if (!valWarna || !valUkuran || !valAroma || !valFisik) {
+                errorMsg.classList.remove('hidden');
+                resultBox.classList.add('hidden');
+                return;
+            }
+            errorMsg.classList.add('hidden');
+
+            let posteriors = [0, 0, 0];
+            for (let i = 0; i < 3; i++) {
+                posteriors[i] = priorProb[i] 
+                              * probWarna[valWarna][i] 
+                              * probUkuran[valUkuran][i] 
+                              * probAroma[valAroma][i] 
+                              * probFisik[valFisik][i];
+            }
+
+            let maxIndex = 0;
+            let maxVal = posteriors[0];
+            
+            if (posteriors[1] > maxVal) { maxVal = posteriors[1]; maxIndex = 1; }
+            if (posteriors[2] > maxVal) { maxVal = posteriors[2]; maxIndex = 2; }
+
+            const gradeName = maxIndex === 0 ? "GRADE 1" : maxIndex === 1 ? "GRADE 2" : "GRADE 3";
+
+            for(let i=0; i<3; i++) {
+                const probEl = document.getElementById('prob-g'+(i+1));
+                const resEl = document.getElementById('res-g'+(i+1));
+                const badgeEl = document.getElementById('badge-g'+(i+1));
+                
+                probEl.innerText = posteriors[i].toFixed(6);
+
+                // Styling logic matching Brainfish playful aesthetics
+                if(i === maxIndex) {
+                    resEl.className = 'bg-accent-green border-2 border-charcoal-border rounded-[8px] p-6 shadow-subtle-2 text-center transition-all transform scale-105 z-10 relative';
+                    badgeEl.className = 'inline-block bg-canvas-white text-midnight-ink font-extrabold px-[14px] py-[6px] rounded-[100px] border-2 border-charcoal-border text-caption mb-4 tracking-wide uppercase shadow-subtle-3';
+                } else {
+                    resEl.className = 'bg-canvas-white border-2 border-charcoal-border rounded-[8px] p-6 shadow-subtle text-center transition-all relative z-0 opacity-70';
+                    badgeEl.className = 'inline-block bg-pale-ash text-charcoal-border font-extrabold px-[14px] py-[6px] rounded-[100px] border border-charcoal-border text-caption mb-4 tracking-wide uppercase';
+                }
+            }
+
+            const conclusionEl = document.getElementById('final-conclusion');
+            conclusionEl.innerText = `Kategori ${gradeName}`;
+
+            resultBox.classList.remove('hidden');
+            
+            setTimeout(() => {
+                resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
